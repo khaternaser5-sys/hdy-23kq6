@@ -1,0 +1,343 @@
+<body style="background:#1a1033;margin:0">
+<div id="boot">💗 ثواني وهتفتح...</div>
+<div id="root"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var NAME = "أسماء";
+  var PASSWORD = "khater";
+
+  var PHOTOS = [
+    { src: "p01.jpg", cap: "أهدى صورة في الدنيا.. نظرة واثقة من غير أي كلام، وده اللي بيخلي الصورة تحكي كل حاجة." },
+    { src: "p02.jpg", cap: "الفلاشات الخضرا كانت في ضهرك، بس النور الحقيقي في الصورة كان نور وشك." },
+    { src: "p03.jpg", cap: "إشارة السلام وشنطة على الكتف، الساعة سبعة الصبح.. بداية يوم وأنا حاسس إنه هيبقى يوم حلو." },
+    { src: "p04.jpg", cap: "الهودي السماوي والضوء الدهبي.. الصورة دي شكلها الصبح وهو بيرحب بيكي." },
+    { src: "p05.jpg", cap: "إيدك على جبينك والابتسامة المخبية.. حتى لحظة التفكير عندك ليها شكل حلو." },
+    { src: "p06.jpg", cap: "البلوفر الكريمي والضوء الدافي.. الصورة دي طالعة لوحة، مش صورة موبايل." },
+    { src: "p07.jpg", cap: "الجاكيت الجينز والنضارة فوق راسك.. ستايل من غير مجهود خالص." },
+    { src: "p08.jpg", cap: "الأسورة الدهبي وإيدك على خدك.. الصورة دي فيها رقة مش طبيعية." },
+    { src: "p09.jpg", cap: "القلب الوردي اللي حواليكي مش زيادة.. هو بس بيقول اللي أنا مش هعرف أقوله أحسن منه." },
+    { src: "p10.jpg", cap: "بصة واحدة، إيدك عند قلبك، وقلب وردي حواليكي.. خليها آخر صورة وأحلى صورة." }
+  ];
+
+  var WORDS = [
+    "كل ما أشوف الصورة دي، اليوم بيحلو",
+    "ضحكتك بتنوّر أي مكان",
+    "صورتك الصبح بتبدأ اليوم صح",
+    "قلبي بيبتسم من غير سبب",
+    "حتى الصمت معاكي له حكاية",
+    "كل تفصيلة فيكي ليها معنى",
+    "ستايل من غير مجهود خالص",
+    "رقة مش طبيعية",
+    "القلب الوردي بيقول اللي أنا عايز أقوله",
+    "وفي الآخر، كل الحكاية إنك إنتي"
+  ];
+
+  var MESSAGES = [
+    "إزيك يا أسماء؟ 💗 جهزتلك حاجة صغيرة من قلبي.",
+    "كل سنة وأنتِ طيبة، وسنتك الجديدة تبقى أحلى من كل اللي فات.",
+    "عملتلك الصفحة دي عشان تفضل معاكي: صورك، وكلامي على كل صورة، وحاجة صغيرة ترجعيلها كل ما تحبي.",
+    "إنتِ من الناس اللي وجودهم بيفرّق في اليوم، وأنا بحب أبصّ لك وأنا مطمن إن الدنيا لسه فيها حلو.",
+    "كل سنة وأنتِ بخير يا أسماء، وعقبال مية سنة كمان.. بحبك 🤍"
+  ];
+
+  var WISH = "أتمنى كل يوم يجيبلك ضحكة جديدة، وقلبك يفضل مطمّن ومليان فرح.";
+  var DUA = "اللهم احفظها واجعل أيامها كلها خير وسعادة، وبارك في عمرها، ووفّقها في كل حاجة بتتمناها.";
+
+  var root = document.getElementById("root");
+
+  /* ---------- hearts sky ---------- */
+  function sky() {
+    var h = "";
+    for (var i = 0; i < 30; i++) {
+      var x = (i * 37 + 11) % 100;
+      var s = 14 + (i * 7) % 6 * 9;
+      var d = 8 + (i * 5) % 9;
+      var t = (i * 3) % 14;
+      var c = ["♥", "💗", "♥", "✨", "💕"][i % 5];
+      h += '<span class="nh-fl nh-sw' + (i % 3) + '" style="left:' + x + '%;font-size:' + s + "px;animation-duration:" + d + "s;animation-delay:" + t + 's">' + c + "</span>";
+    }
+    return '<div class="nh-sky"><i class="nh-blob nh-b1"></i><i class="nh-blob nh-b2"></i><i class="nh-blob nh-b3"></i>' + h + "</div>";
+  }
+
+  /* ---------- audio ---------- */
+  var audio = new Audio("song.mp3");
+  audio.loop = true;
+  audio.preload = "auto";
+  var playing = false;
+
+  function playMusic() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function setPlaying(on) {
+    playing = on;
+    var pill = document.getElementById("pill");
+    if (pill) {
+      pill.querySelector(".nh-eq").style.visibility = on ? "visible" : "hidden";
+      pill.querySelector(".pill-t").textContent = on ? "الأغنية شغالة" : "الأغنية واقفة";
+      pill.querySelector(".pill-i").textContent = on ? "⏸" : "▶";
+    }
+    var v = document.querySelector(".nh-vinyl");
+    if (v) v.classList.toggle("is-on", on);
+    var pb = document.getElementById("songBtn");
+    if (pb) pb.textContent = on ? "وقفي الأغنية ⏸" : "شغلي الأغنية ▶";
+  }
+  audio.addEventListener("play", function () { setPlaying(true); });
+  audio.addEventListener("pause", function () { setPlaying(false); });
+
+  /* ---------- screens ---------- */
+  function show(id) {
+    ["s-lock", "s-q", "s-home", "s-song", "s-msg", "s-wish"].forEach(function (k) {
+      var el = document.getElementById(k);
+      if (el) el.classList.toggle("is-hidden", k !== id);
+    });
+    var home = document.getElementById("s-home");
+    var pill = document.getElementById("pill");
+    if (pill) pill.style.display = (id === "s-home") ? "flex" : "none";
+  }
+
+  function lockScreen() {
+    return '<div class="nh-root">' + sky() +
+      '<div class="nh-center">' +
+      '<div class="nh-card nh-pop">' +
+      '<div class="nh-bigheart">💗</div>' +
+      '<h1 class="nh-h">هدية صغيرة ليكي</h1>' +
+      '<p class="nh-sub">اكتبي كلمة السر عشان تفتحيها 🔐</p>' +
+      '<input class="nh-input" id="pw" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="كلمة السر" aria-label="كلمة السر">' +
+      '<p class="nh-wrong" id="wrong" style="display:none">كلمة السر غلط، جربي تاني 🥺</p>' +
+      '<button class="nh-btn" id="openBtn" type="button">افتحي</button>' +
+      '</div></div></div>';
+  }
+
+  function questionScreen() {
+    return '<div class="nh-root">' + sky() +
+      '<div class="nh-center">' +
+      '<div class="nh-card nh-pop">' +
+      '<div class="nh-envelope">💌</div>' +
+      '<h1 class="nh-h">فيه رسالة ليكي</h1>' +
+      '<p class="nh-sub nh-name">يا ' + NAME + ' 💗</p>' +
+      '<p class="nh-sub">عاوزة تعرفي في إيه جوّه؟</p>' +
+      '<div class="nh-row">' +
+      '<button class="nh-btn" id="yesBtn" type="button">أيوه 💗</button>' +
+      '<button class="nh-btn nh-ghost" id="noBtn" type="button">لأ</button>' +
+      '</div></div></div></div>';
+  }
+
+  function homeScreen() {
+    return '<div class="nh-root">' + sky() +
+      '<div class="nh-home">' +
+      '<div class="nh-hero">' +
+      '<span class="nh-kicker">من قلبي</span>' +
+      '<div class="nh-mega"><span>' + NAME + '</span></div>' +
+      '<p class="nh-sub">أربع حاجات صغيرة عملتهالك بحب 💗</p>' +
+      '</div>' +
+      '<div class="nh-tiles">' +
+      '<button class="nh-tile nh-t1" id="tSong" type="button"><b>🎵</b><strong>أغنية ليكي</strong><small>اسمعيها لما تحبي</small></button>' +
+      '<button class="nh-tile nh-t2" id="tPhotos" type="button"><b>🖼️</b><strong>الصور</strong><small>' + PHOTOS.length + ' لحظات حلوة</small></button>' +
+      '<button class="nh-tile nh-t3" id="tMsg" type="button"><b>💌</b><strong>المسدجات</strong><small>كلمتين من القلب</small></button>' +
+      '<button class="nh-tile nh-t4" id="tWish" type="button"><b>🌠</b><strong>أمنية ودعوة</strong><small>من قلبي لربنا ليكي</small></button>' +
+      '</div></div>' +
+      '<button class="nh-pill" id="pill" type="button"><span class="nh-eq"><i></i><i></i><i></i></span><span class="pill-t">الأغنية شغالة</span><span class="pill-i">⏸</span></button>' +
+      '</div>';
+  }
+
+  function songSheet() {
+    return '<div class="nh-root">' + sky() +
+      '<div class="nh-sheet">' +
+      '<button class="nh-close" id="closeSong" type="button">×</button>' +
+      '<div class="nh-center" style="min-height:80vh">' +
+      '<div class="nh-vinyl"><img src="p01.jpg" alt=""><span class="nh-hole"></span></div>' +
+      '<h1 class="nh-h">أغنية ليكي 🎶</h1>' +
+      '<p class="nh-sub">اسمعيها لما تحبي</p>' +
+      '<button class="nh-btn nh-play" id="songBtn" type="button">شغلي الأغنية ▶</button>' +
+      '</div></div></div>';
+  }
+
+  function msgSheet() {
+    return '<div class="nh-root">' + sky() +
+      '<div class="nh-sheet">' +
+      '<button class="nh-close" id="closeMsg" type="button">×</button>' +
+      '<div class="nh-center" style="min-height:80vh">' +
+      '<div class="nh-letter">' +
+      '<div class="nh-dots" id="dots"></div>' +
+      '<p class="nh-line" id="line"></p>' +
+      '<button class="nh-btn" id="nextMsg" type="button">التالي ←</button>' +
+      '</div></div></div></div>';
+  }
+
+  function wishSheet() {
+    return '<div class="nh-root">' + sky() +
+      '<div class="nh-sheet">' +
+      '<button class="nh-close" id="closeWish" type="button">×</button>' +
+      '<div class="nh-center" style="min-height:80vh">' +
+      '<div class="kh-wishcard">' +
+      '<div class="kh-star">🌠</div>' +
+      '<div class="kh-lab">أمنية ليكي</div>' +
+      '<p class="kh-txt kh-d1">' + WISH + '</p>' +
+      '<div class="kh-sep">🤍</div>' +
+      '<div class="kh-lab">ودعوة من قلبي</div>' +
+      '<p class="kh-txt kh-d2">' + DUA + '</p>' +
+      '</div></div></div></div>';
+  }
+
+  /* ---------- cinematic photo show ---------- */
+  var slides = [];
+  PHOTOS.forEach(function (p, i) {
+    slides.push({ k: "p", i: i });
+    slides.push({ k: "m", t: WORDS[i % WORDS.length] });
+  });
+
+  var showEl = null, cur = 0, timer = null;
+
+  function openShow() {
+    if (!showEl) {
+      showEl = document.createElement("div");
+      showEl.className = "kh-show";
+      showEl.id = "khShow";
+      showEl.innerHTML =
+        '<div class="kh-bars" id="bars"></div>' +
+        '<button class="nh-close" id="closeShow" type="button" style="top:10px;left:10px;z-index:6">×</button>' +
+        '<div id="slideHost" style="position:absolute;top:0;right:0;bottom:0;left:0"></div>' +
+        '<div class="kh-hint">اضغطي يمين أو شمال للتنقل</div>';
+      document.body.appendChild(showEl);
+
+      var bars = "";
+      for (var i = 0; i < slides.length; i++) bars += "<i></i>";
+      showEl.querySelector("#bars").innerHTML = bars;
+
+      showEl.querySelector("#closeShow").addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeShow();
+      });
+      showEl.addEventListener("click", function (e) {
+        if (e.target.closest("#closeShow")) return;
+        var r = showEl.getBoundingClientRect();
+        var x = e.clientX - r.left;
+        nextSlide(x < r.width / 2 ? -1 : 1);
+      });
+      var tx = null;
+      showEl.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+      showEl.addEventListener("touchend", function (e) {
+        if (tx === null) return;
+        var dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 40) nextSlide(dx < 0 ? 1 : -1);
+        tx = null;
+      }, { passive: true });
+    }
+    showEl.style.display = "block";
+    cur = 0;
+    renderSlide();
+  }
+
+  function closeShow() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (showEl) showEl.style.display = "none";
+  }
+
+  function nextSlide(dir) {
+    cur = (cur + dir + slides.length) % slides.length;
+    renderSlide();
+  }
+
+  function renderSlide() {
+    if (!showEl) return;
+    if (timer) { clearTimeout(timer); timer = null; }
+    var s = slides[cur];
+    var host = showEl.querySelector("#slideHost");
+    var bars = showEl.querySelectorAll("#bars i");
+    for (var i = 0; i < bars.length; i++) {
+      bars[i].className = i < cur ? "on" : (i === cur ? "cur" : "");
+    }
+    if (s.k === "p") {
+      var ph = PHOTOS[s.i];
+      host.innerHTML =
+        '<div class="kh-slide">' +
+        '<img class="kh-bg" src="' + ph.src + '" alt="" aria-hidden="true">' +
+        '<div class="kh-frame kh-k' + (s.i % 4) + '"><img src="' + ph.src + '" alt="' + ph.cap + '"></div>' +
+        '<p class="kh-cap">' + ph.cap + '</p>' +
+        "</div>";
+      timer = setTimeout(function () { nextSlide(1); }, 4300);
+    } else {
+      host.innerHTML =
+        '<div class="kh-slide kh-between"><div class="kh-hearts"><span>💗</span><span>💗</span><span>💗</span></div>' +
+        '<div class="kh-words">' + s.t + "</div></div>";
+      timer = setTimeout(function () { nextSlide(1); }, 3000);
+    }
+  }
+
+  /* ---------- messages ---------- */
+  var msgIdx = 0, typer = null;
+
+  function renderMsg() {
+    var dots = document.getElementById("dots");
+    var d = "";
+    for (var i = 0; i < MESSAGES.length; i++) d += '<i class="' + (i === msgIdx ? "on" : "") + '"></i>';
+    dots.innerHTML = d;
+    var line = document.getElementById("line");
+    var btn = document.getElementById("nextMsg");
+    var text = MESSAGES[msgIdx];
+    if (typer) { clearInterval(typer); typer = null; }
+    line.textContent = "";
+    var n = 0;
+    typer = setInterval(function () {
+      n++;
+      line.textContent = text.slice(0, n);
+      if (n >= text.length) { clearInterval(typer); typer = null; }
+    }, 45);
+    btn.textContent = msgIdx === MESSAGES.length - 1 ? "خلصت 💗" : "التالي ←";
+  }
+
+  /* ---------- boot ---------- */
+  root.innerHTML = lockScreen() + questionScreen() + homeScreen() + songSheet() + msgSheet() + wishSheet();
+  show("s-lock");
+
+  document.getElementById("openBtn").addEventListener("click", function () {
+    var v = (document.getElementById("pw").value || "").trim().toLowerCase();
+    if (v === PASSWORD) {
+      playMusic();
+      show("s-q");
+    } else {
+      document.getElementById("wrong").style.display = "block";
+      var card = document.querySelector(".nh-card");
+      card.classList.remove("nh-pop");
+      void card.offsetWidth;
+      card.classList.add("nh-pop");
+    }
+  });
+  document.getElementById("pw").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("openBtn").click();
+  });
+
+  document.getElementById("yesBtn").addEventListener("click", function () { show("s-home"); });
+  document.getElementById("noBtn").addEventListener("click", function () { show("s-lock"); });
+
+  document.getElementById("tSong").addEventListener("click", function () { show("s-song"); });
+  document.getElementById("tPhotos").addEventListener("click", function () { openShow(); });
+  document.getElementById("tMsg").addEventListener("click", function () { msgIdx = 0; show("s-msg"); renderMsg(); });
+  document.getElementById("tWish").addEventListener("click", function () { show("s-wish"); });
+
+  document.getElementById("closeSong").addEventListener("click", function () { show("s-home"); });
+  document.getElementById("closeMsg").addEventListener("click", function () { show("s-home"); });
+  document.getElementById("closeWish").addEventListener("click", function () { show("s-home"); });
+
+  document.getElementById("songBtn").addEventListener("click", function () {
+    if (playing) { audio.pause(); } else { playMusic(); }
+  });
+  document.getElementById("pill").addEventListener("click", function () {
+    if (playing) { audio.pause(); } else { playMusic(); }
+  });
+
+  document.getElementById("nextMsg").addEventListener("click", function () {
+    if (msgIdx < MESSAGES.length - 1) { msgIdx++; renderMsg(); }
+    else { show("s-home"); }
+  });
+
+  var boot = document.getElementById("boot");
+  if (boot) boot.style.display = "none";
+})();
+</script>
+</body>
+</html>
