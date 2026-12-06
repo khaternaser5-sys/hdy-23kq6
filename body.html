@@ -10,16 +10,16 @@
   var PASSWORD = "khater";
 
   var PHOTOS = [
-    { src: "p01.jpg", cap: "أهدى صورة في الدنيا.. نظرة واثقة من غير أي كلام، وده اللي بيخلي الصورة تحكي كل حاجة." },
-    { src: "p02.jpg", cap: "الفلاشات الخضرا كانت في ضهرك، بس النور الحقيقي في الصورة كان نور وشك." },
-    { src: "p03.jpg", cap: "إشارة السلام وشنطة على الكتف، الساعة سبعة الصبح.. بداية يوم وأنا حاسس إنه هيبقى يوم حلو." },
-    { src: "p04.jpg", cap: "الهودي السماوي والضوء الدهبي.. الصورة دي شكلها الصبح وهو بيرحب بيكي." },
-    { src: "p05.jpg", cap: "إيدك على جبينك والابتسامة المخبية.. حتى لحظة التفكير عندك ليها شكل حلو." },
-    { src: "p06.jpg", cap: "البلوفر الكريمي والضوء الدافي.. الصورة دي طالعة لوحة، مش صورة موبايل." },
-    { src: "p07.jpg", cap: "الجاكيت الجينز والنضارة فوق راسك.. ستايل من غير مجهود خالص." },
-    { src: "p08.jpg", cap: "الأسورة الدهبي وإيدك على خدك.. الصورة دي فيها رقة مش طبيعية." },
-    { src: "p09.jpg", cap: "القلب الوردي اللي حواليكي مش زيادة.. هو بس بيقول اللي أنا مش هعرف أقوله أحسن منه." },
-    { src: "p10.jpg", cap: "بصة واحدة، إيدك عند قلبك، وقلب وردي حواليكي.. خليها آخر صورة وأحلى صورة." }
+    { src: "p01.jpg", cap: "العينين دول لو بصّوا فيّ تاني مش هعرف أتكلم.. وأنا موافق على ده." },
+    { src: "p02.jpg", cap: "الابتسامة اللي مخبياها دي هي اللي بتخليني أعيد الصورة عشر مرات." },
+    { src: "p03.jpg", cap: "الصبح بدري وانتي واقفة كده.. مفيش حاجة في اليوم هتزعّلني بعد المنظر ده." },
+    { src: "p04.jpg", cap: "الضوء الدهبي وقع عليكي صح، بس الحقيقة إنك انتي اللي نوّرتي الصورة." },
+    { src: "p05.jpg", cap: "ايدك على جبينك وانتِ بتفكري.. وأنا بفكر إزاي واحدة تبقى بالحلاوة دي." },
+    { src: "p06.jpg", cap: "البلوفر الكريمي ده ليه حظ.. لابس أحلى حاجة في الدنيا." },
+    { src: "p07.jpg", cap: "الجاكيت والنضارة فوق راسك.. الستايل ده مش بيتعلم، ده بيتولد مع الواحد." },
+    { src: "p08.jpg", cap: "ايدك على خدك والأسورة الدهبي.. تفصيلة صغيرة خلتني أضيع." },
+    { src: "p09.jpg", cap: "القلب الوردي حواليكي مش مبالغة.. هو بس بيقول اللي أنا حاسه." },
+    { src: "p10.jpg", cap: "ايدك على قلبك.. وقلبي أنا اللي كان بيدق بسرعة." }
   ];
 
   var WORDS = [
@@ -228,6 +228,8 @@
       }, { passive: true });
     }
     showEl.style.display = "block";
+    var _p = document.getElementById("pill");
+    if (_p) _p.style.display = "none";
     cur = 0;
     renderSlide();
   }
@@ -235,6 +237,8 @@
   function closeShow() {
     if (timer) { clearTimeout(timer); timer = null; }
     if (showEl) showEl.style.display = "none";
+    var _p2 = document.getElementById("pill");
+    if (_p2) _p2.style.display = "flex";
   }
 
   function nextSlide(dir) {
@@ -292,6 +296,9 @@
 
   /* ---------- boot ---------- */
   root.innerHTML = lockScreen() + questionScreen() + homeScreen() + songSheet() + msgSheet() + wishSheet();
+  var _ids = ["s-lock", "s-q", "s-home", "s-song", "s-msg", "s-wish"];
+  var _roots = root.querySelectorAll(".nh-root");
+  for (var _i = 0; _i < _roots.length; _i++) { _roots[_i].id = _ids[_i]; }
   show("s-lock");
 
   document.getElementById("openBtn").addEventListener("click", function () {
